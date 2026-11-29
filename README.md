@@ -1,15 +1,14 @@
 # Olympiade de l'adresse
 
-La page web de l'évènement : le règlement, le décompte jusqu'au jour J, les cinq
-titres à prendre. **10 & 11 octobre 2026**, deuxième édition.
+The event's web page: the rules, the countdown to the big day, the five titles up for
+grabs. **October 10 & 11, 2026**, second edition.
 
-👉 **[Voir la page](https://petite-olive-verte.github.io/betclash-event-olympiade-de-ladresse/)**
+👉 **[See the page](https://petite-olive-verte.github.io/betclash-event-olympiade-de-ladresse/)**
 
-Ce dépôt ne contient que cette page. **BetClash** — l'application de tournoi et
-de paris — est un projet distinct : c'est elle qui fera tourner l'évènement le
-jour J, avec les duels, la cagnotte de jetons et les cotes en direct. La page
-l'annonce, elle ne l'implémente pas. Le design system vient d'ailleurs de
-BetClash, pour que l'annonce et l'appli se ressemblent.
+This repo contains only that page. **BetClash**, the tournament and betting app, is a
+separate project. It is the app that will run the event on the day, with the duels, the
+chip pot and live odds. The page announces it, it does not implement it. The design
+system also comes from BetClash, so the announcement and the app look alike.
 
 ```bash
 npm install
@@ -20,156 +19,148 @@ npm run dev
 
 ```
 src/
-  ds/                  design system importé de Claude Design
+  ds/                  design system imported from Claude Design
     tokens/            colors · typography · spacing · effects
-    Button.jsx         port fidèle de components/core/Button.jsx
-    Countdown.jsx      port fidèle de components/moment/Countdown.jsx
+    Button.jsx         faithful port of components/core/Button.jsx
+    Countdown.jsx      faithful port of components/moment/Countdown.jsx
   presentation/
-    content.jsx        tout le texte et les réglages de l'évènement
-    Presentation.jsx   la page
-    icons.jsx          Lucide, encré par rôle
-    ShootingRange.jsx  le titre, et le stand de tir qui va avec
-    shotSound.js       les sons, synthétisés — aucun fichier
-    presentation.css   composition + responsive
-    shooting.css       viseur, lettres lâchées, panneau latéral
+    content.jsx        all the event's text and settings
+    Presentation.jsx   the page
+    icons.jsx          Lucide, inked by role
+    ShootingRange.jsx  the title, and the shooting range that goes with it
+    shotSound.js       the sounds, synthesized, no files
+    presentation.css   layout + responsive
+    shooting.css       crosshair, dropped letters, side panel
 ```
 
-Le titre s'appelle « Olympiade de l'adresse », alors on peut lui tirer dessus :
-un viseur suit la souris, un clic dégomme une lettre. Au premier tir le reste
-du hero s'efface, les lettres se rassemblent au centre de l'écran et s'en
-dispersent — de plus en plus vite à mesure qu'elles tombent.
+The title is "Olympiade de l'adresse", roughly "the marksmanship olympics", so you can
+shoot at it. A crosshair follows the mouse, and a click knocks a letter down. On the
+first shot the rest of the hero fades out, and the letters gather in the center of the
+screen and scatter from there, faster and faster as they fall.
 
-Le chargeur est limité : une balle par coup, touché ou manqué. Toutes les
-lettres à terre, c'est « Oh wow » et le décompte jusqu'au jour J ; le chargeur
-vide avant, c'est « Bouu ». Les deux proposent de reprendre la lecture, et une
-flèche sur le côté remet la page comme avant à tout moment.
+The magazine is limited: one bullet per shot, hit or miss. All letters down, it's
+"Oh wow" and the countdown to the big day. Magazine empty first, it's "Bouu". Both offer
+to go back to reading, and an arrow on the side puts the page back the way it was at
+any time.
 
-Le temps d'une partie la page ne défile plus : les lettres sont ancrées à la
-fenêtre et le décor a disparu, défiler ne montrerait qu'un vide. Le défilement
-est rendu, à la position exacte où il avait été pris, dès qu'on quitte.
+While a game is on, the page no longer scrolls. The letters are anchored to the window
+and the background is gone, so scrolling would only show empty space. Scrolling comes
+back, at the exact position where it was taken away, as soon as you leave.
 
-Le jeu ne se déclenche qu'au clic, le titre garde son nom accessible, et sans
-souris, sans JS ou sous `prefers-reduced-motion`, il reste un titre.
+The game only starts on click, the title keeps its accessible name, and without a
+mouse, without JS or under `prefers-reduced-motion`, it stays a title.
 
-Les fichiers de `ds/tokens/` sont copiés à l'identique de Claude Design, à une
-exception près : le bloc `encres d'icône` de `colors.css`, ajouté ici et marqué
-comme tel. À reporter en amont en cas de resynchronisation. Il contient depuis
-`--ink-loss`, l'encre d'une mise perdue : `--market-down` n'a pas de variante
-claire et plafonne à 2,5:1 sur `--surface`.
+The files in `ds/tokens/` are identical copies from Claude Design, with one exception:
+the `encres d'icône` block in `colors.css`, added here and marked as such. Carry it
+upstream on any resync. It has since gained `--ink-loss`, the ink for a lost bet.
+`--market-down` has no light variant and tops out at 2.5:1 on `--surface`.
 
-Deux choses restent à remonter en amont. `--jeton-wash` est teinté en thème
-clair avec le rgb de `--success`, pas celui de `--jeton` — il jure avec
-`--ink-jeton` posé à côté. Et les encres claires sont calibrées pour des icônes
-(3,2:1) : `--ink-jeton` ne tient pas les 4,5:1 d'un petit texte, ce qui interdit
-de poser un mot en vert sur un fond teinté. Sur cette page l'anneau porte la
-couleur et le mot porte le contraste.
+Two things still need to go upstream. In the light theme, `--jeton-wash` is tinted with
+the rgb of `--success`, not that of `--jeton`, and it clashes with the `--ink-jeton`
+next to it. And the light inks are calibrated for icons (3.2:1). `--ink-jeton` does not
+reach the 4.5:1 that small text needs, which rules out putting a word in green on a
+tinted background. On this page the ring carries the color and the word carries the
+contrast.
 
-## Deux registres
+## Two registers
 
-Le design system de BetClash en définit deux, et la page se servait d'un seul.
+BetClash's design system defines two, and the page only used one.
 
-Le **registre « marché »** — dense, clair, `--text-*`, cartes et listes — porte
-le règlement : c'est là que vivent les tableaux, les schémas et le peu de prose
-qui reste.
+The **"market" register** is dense and light, with `--text-*`, cards and lists. It
+carries the rules. That's where the tables, the diagrams and what little prose is left
+live.
 
-Le **registre « moment »** — `--moment-bg`, `--display-xl`, `--shadow-gold-glow`,
-décrit dans les tokens comme des fonds saturés pleine largeur et du texte « lu à
-3 mètres » — porte le hero et la règle qui compte. Ce sont les deux endroits où la page
-annonce plutôt qu'elle n'explique.
+The **"moment" register** uses `--moment-bg`, `--display-xl` and `--shadow-gold-glow`.
+The tokens describe it as full-width saturated backgrounds and text "read from 3 meters
+away". It carries the hero and the rule that matters. Those are the two places where the
+page announces instead of explaining.
 
-Une section repasse dans le registre sombre avec `data-theme="dark"`. Ça
-supposait un changement dans `colors.css` : la palette sombre vivait sur `:root`
-seul, donc impossible à retrouver une fois entré dans un sous-arbre clair.
+A section switches back to the dark register with `data-theme="dark"`. That required a
+change in `colors.css`. The dark palette lived on `:root` alone, so there was no way to
+get it back once inside a light subtree.
 
-## Des schémas plutôt que des paragraphes
+## Diagrams instead of paragraphs
 
-Les sections expliquaient en prose ce qu'elles auraient pu montrer. Six schémas
-ont pris la place du texte, et la prose courante est passée de **1 065 mots à
-602** — de 36 paragraphes à 25.
+The sections explained in prose what they could have shown. Six diagrams took the place
+of the text, and running prose went from **1,065 words to 602**, from 36 paragraphs to
+25.
 
-| Schéma | Section | Ce qu'il montre que la phrase ne montrait pas |
+| Diagram | Section | What it shows that the sentence didn't |
 |---|---|---|
-| **La frise** | Le week-end | Quatre moments dans l'ordre, et les paris en bande *sous* les quatre : leur portée se voit au lieu de s'annoncer. |
-| **La passerelle** | La règle | Déjà là. Ce sont les quatre paragraphes qui la redisaient qui sont partis. |
-| **Les étapes** | Samedi | L'emboîtement manche → duel → tour → classement → draft, en zoom arrière. |
-| **L'exemple chiffré** | Les paris | Déjà là, et c'est lui le schéma de la section : le pavé qui le précédait disait la même chose en mots. |
-| **La rotation** | Dimanche | Que le rôle *tourne*. Un paragraphe ne peut que l'affirmer. |
-| **La convergence** | Meilleur jeu, Les titres | Que le cinquième titre est fait des quatre autres. Cinq cartes égales le cachaient. |
+| **The timeline** | The weekend | Four moments in order, and the bets as a band *under* all four: you see their scope instead of being told about it. |
+| **The bridge** | The rule | Already there. What went away were the four paragraphs that said it again. |
+| **The steps** | Saturday | How leg → duel → round → ranking → draft nest inside each other, zooming out. |
+| **The worked example** | The bets | Already there, and it is the section's diagram. The block of text before it said the same thing in words. |
+| **The rotation** | Sunday | That the role *rotates*. A paragraph can only claim it. |
+| **The convergence** | Best game, The titles | That the fifth title is made of the other four. Five equal cards hid that. |
 
-Tous sont en HTML, aucun en SVG. Le texte ayant été coupé, le schéma porte
-l'information : il doit être lu par un lecteur d'écran, refluer sur un
-téléphone et changer de thème avec la page. Un SVG ne fait bien aucune des
-trois.
+All of them are HTML, none are SVG. Since the text was cut, the diagram carries the
+information. A screen reader has to read it, it has to reflow on a phone, and it has to
+switch themes with the page. An SVG does none of the three well.
 
-Ils partagent une grammaire, apprise une fois : une encre de rôle
-(`data-icon`) donne la couleur, un rail porte l'ordre, un trait plein est ce
-qui joue, un trait tireté ce qui observe. La convergence sert deux fois — un
-vote qui fait un classement, quatre classements qui font un champion — et se
-relit sans effort la seconde.
+They share a grammar, learned once. A role ink (`data-icon`) gives the color, a rail
+carries the order, a solid line is what plays, and a dashed line is what watches. The
+convergence is used twice, a vote that makes a ranking and four rankings that make a
+champion, and the second time it reads without effort.
 
-### Ce qui a été coupé n'a pas été jeté
+### What was cut was not thrown away
 
-Les justifications — pourquoi deux classements, pourquoi ces quatre règles,
-pourquoi le remboursement — vivent sous un pli (`<details class="why">`),
-replié par défaut. Le lecteur pressé ne les voit pas, celui qui conteste les
-trouve. Un règlement doit rester consultable ; il n'a pas à être lu en entier
-pour être compris. **251 mots** sont sous le pli plutôt que dans le fil.
+The justifications live under a fold (`<details class="why">`), collapsed by default:
+why two rankings, why these four rules, why the refund. A reader in a hurry doesn't see
+them, and someone who disputes a point finds them. A rulebook has to stay available for
+reference, but it doesn't have to be read in full to be understood. **251 words** sit
+under the fold instead of in the main text.
 
-`<details>` plutôt qu'un bouton et un état : le contenu existe dans le document
-même sans JS, la recherche du navigateur le trouve, et l'impression le déplie.
+`<details>` rather than a button and some state: the content exists in the document even
+without JS, the browser's search finds it, and printing expands it.
 
-### Les entrées en scène se déclarent par attribut
+### Entrance animations are declared by attribute
 
-Ajouter un schéma supposait de l'inscrire dans une liste de sélecteurs JS *et*
-dans quatre listes CSS. Deux attributs remplacent tout ça : `data-reveal` pour
-un bloc qui entre d'un coup, `data-stagger` pour un groupe dont les enfants se
-suivent (`data-stagger="tight"` pour les rangées serrées, qui ne changent pas
-d'échelle). Une liste où il faut penser à s'inscrire est une liste où on oublie
-de le faire.
+Adding a diagram used to mean registering it in a list of JS selectors *and* in four CSS
+lists. Two attributes replace all that: `data-reveal` for a block that comes in all at
+once, `data-stagger` for a group whose children come in one after another
+(`data-stagger="tight"` for tight rows, which don't scale). A list you have to remember
+to sign up for is a list people forget to sign up for.
 
-## Trois principes hérités du design system
+## Three principles inherited from the design system
 
-**Les rôles de couleur sont séparés.** `--jeton` n'est pas `--success`,
-`--market-down` n'est pas `--error`. Un solde en jetons et une action validée ne
-partagent pas de token, même s'ils sont visuellement proches.
+**Color roles are kept separate.** `--jeton` is not `--success`, and `--market-down` is
+not `--error`. A chip balance and a confirmed action don't share a token, even if they
+look alike.
 
-**Une encre par rôle, pas par jolie couleur.** Les icônes sont colorées par ce
-qu'elles désignent : `dice` porte `--ink-jeton` parce qu'il s'agit du marché,
-`target` et `team` partagent `--ink-terrain` parce que duels et équipes
-alimentent le même classement. La couleur redit la règle centrale de
-l'évènement plutôt que de décorer. Les encres sont assombries en thème clair : les teintes sémantiques
-sont réglées pour un fond sombre et plafonnent à 1,6:1 sur blanc.
+**One ink per role, not per pretty color.** Icons are colored by what they stand for.
+`dice` carries `--ink-jeton` because it's about the market, and `target` and `team`
+share `--ink-terrain` because duels and teams feed the same ranking. The color repeats
+the event's central rule instead of decorating. Inks are darkened in the light theme,
+because the semantic hues are tuned for a dark background and top out at 1.6:1 on white.
 
-**Tout chiffre qui bouge est en `tabular-nums`** (classe `.tnum`) : cotes,
-soldes, décompte. Sans ça l'interface tremble à chaque tick.
+**Every number that moves uses `tabular-nums`** (class `.tnum`): odds, balances,
+countdown. Without it the interface jitters on every tick.
 
-## Rejouable d'une édition à l'autre
+## Replayable edition after edition
 
-Aucun effectif, nombre de tours ou nombre d'équipes n'est codé en dur. Le
-contenu de l'édition vit dans `content.jsx`, les mises en page utilisent des
-grilles qui refluent (`auto-fit`/`minmax`) plutôt que des colonnes comptées :
-une troisième édition se monte en éditant un seul fichier.
+No headcount, number of rounds or number of teams is hard-coded. The edition's content
+lives in `content.jsx`, and the layouts use grids that reflow (`auto-fit`/`minmax`)
+instead of a fixed number of columns. A third edition is set up by editing a single
+file.
 
-Le schéma du dimanche calcule ses appariements à partir de la liste des
-équipes, et prélève les trois lignes montrées à intervalle régulier : prises
-dans l'ordre, elles feraient jouer trois fois la première équipe, et un schéma
-censé montrer que le rôle tourne montrerait le contraire.
+The Sunday diagram computes its pairings from the list of teams, and picks the three
+rows it shows at regular intervals. Taken in order, they would have the first team play
+three times, and a diagram meant to show that the role rotates would show the opposite.
 
-L'exemple chiffré des paris suit la même règle, poussée un cran plus loin :
-`bettingExample` ne contient que les deux mises. La cagnotte, les cotes, les
-gains arrondis et **les largeurs du schéma** — passées en `fr` — s'en déduisent
-tous. La barre est donc le rapport des mises, pas une image du rapport : on ne
-peut pas changer un chiffre sans que le dessin suive.
+The betting worked example follows the same rule, one step further. `bettingExample`
+contains only the two stakes. The pot, the odds, the rounded winnings and **the
+diagram's widths**, passed as `fr`, are all derived from them. So the bar is the ratio
+of the stakes, not a picture of the ratio. You can't change a number without the drawing
+following.
 
-Ses deux onglets ne changent pas le marché — mêmes mises, mêmes cotes, même
-barre — seulement son dénouement. C'est le but : la cote est fixée par les
-mises, pas par le résultat, et le même pari vaut **+26 ou −10** selon un duel
-qui n'a pas encore été joué. Un exemple qui ne montrerait que le gain serait la
-façon habituelle de mentir sur un pari.
+Its two tabs don't change the market. Same stakes, same odds, same bar. They only change
+how it ends. That's the point. The odds are set by the stakes, not by the result, and
+the same bet is worth **+26 or −10** depending on a duel that hasn't been played yet. An
+example that only showed the win would be the usual way to lie about a bet.
 
-## Déploiement
+## Deployment
 
-Chaque push sur `main` déclenche `.github/workflows/deploy.yml`, qui construit
-le site et le publie sur GitHub Pages. Le `base` de Vite vaut
-`/betclash-event-olympiade-de-ladresse/` : la page est servie depuis un
-sous-chemin, pas depuis la racine du domaine.
+Every push to `main` triggers `.github/workflows/deploy.yml`, which builds the site and
+publishes it to GitHub Pages. Vite's `base` is `/betclash-event-olympiade-de-ladresse/`.
+The page is served from a subpath, not from the domain root.
